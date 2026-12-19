@@ -57,8 +57,8 @@ html, body, [class*="css"] {
 }
 
 [data-testid="stHeader"] {
-    background: rgba(247,248,253,.78);
-    backdrop-filter: blur(14px);
+    background: #f7f8fd !important;
+    backdrop-filter: none !important;
 }
 
 .block-container {
@@ -1445,7 +1445,9 @@ theme_css = f"""
 :root {{ --nova-accent:{T['accent']}; --nova-accent2:{T['accent2']}; --nova-ink:{T['ink']}; --nova-muted:{T['muted']}; --nova-line:{T['line']}; --nova-surface:{T['surface']}; --nova-radius:{T['radius']}; }}
 .stApp {{ background:{T['page']} !important; color:{T['ink']} !important; transition:background .45s ease,color .35s ease; }}
 h1,h2,h3,h4 {{ color:{T['ink']} !important; font-family:{T['font']} !important; }}
-[data-testid="stHeader"] {{ background:rgba(255,255,255,.45) !important; backdrop-filter:blur(16px); }}
+[data-testid="stHeader"] {{ background:#f7f8fd !important; backdrop-filter:none !important; }}
+.block-container {{ padding-top:3.6rem !important; }}
+@media(max-width:700px) {{ .block-container {{ padding:3.6rem .8rem 2rem !important; }} }}
 [data-testid="stMetric"], [data-testid="stVerticalBlockBorderWrapper"], [data-testid="stExpander"] {{ background:{T['surface']} !important; border-color:{T['line']} !important; border-radius:{T['radius']} !important; transition:all .35s ease; }}
 .stButton>button,.stFormSubmitButton>button,[data-testid="stDownloadButton"]>button {{ border-radius:{T['button_radius']} !important; background:linear-gradient(110deg,{T['accent']},{T['accent2']}) !important; color:white !important; }}
 .stTabs [aria-selected="true"] {{ background:linear-gradient(110deg,{T['accent']},{T['accent2']}) !important; }}
